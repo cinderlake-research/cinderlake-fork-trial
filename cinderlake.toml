@@ -1,0 +1,9 @@
+[budget]
+gpu_hours = 0
+[agent]
+start = ["sh", "-c", "cat > /dev/null; date -u >> result; git add result; git commit -qm work; cinderlake done 'a trial' --pr"]
+resume = ["sh", "-c", "cat > /dev/null; date -u >> result; git add result; git commit -qm more; cinderlake done 'a second time' --pr"]
+[compute]
+command = ["cinderlake-local"]
+[checks]
+publish = ["./publish.sh", "{branch}", "{name}", "{summary}"]
